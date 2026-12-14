@@ -28,3 +28,13 @@ self.addEventListener('notificationclick', (event) => {
     })(),
   )
 })
+
+// La caché antigua de la app (antes de cacheId 'hybrid2' en vite.config.ts) ya no se usa: se borra
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches
+      .keys()
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('workbox-precache-')).map((k) => caches.delete(k))))
+      .catch(() => {}),
+  )
+})
