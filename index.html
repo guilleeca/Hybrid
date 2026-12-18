@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es">
   <head>
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-FJtQHLabJivm2HEEbXVadGSqbNIT2IPr2B7oYL0kjfg=' 'sha256-qVyLm0N1Pc32phVhxvkHj2k926sNnl3g/3hlwQ+Kugg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https: wss: data: blob:; worker-src 'self' blob:; child-src 'self' blob:; frame-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-FJtQHLabJivm2HEEbXVadGSqbNIT2IPr2B7oYL0kjfg=' 'sha256-qVyLm0N1Pc32phVhxvkHj2k926sNnl3g/3hlwQ+Kugg=' 'sha256-ctBQu0WeVS83RUihnJeQOUDaLG+mKyW1Xz2prkiOUAc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https: wss: data: blob:; worker-src 'self' blob:; child-src 'self' blob:; frame-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
@@ -39,7 +39,90 @@
         document.documentElement.dataset.theme = dark ? 'dark' : 'light'
       } catch (e) {}
     </script>
-    <script type="module" crossorigin src="/Hybrid/assets/index-CmJLeImx.js"></script>
+    <script>
+      // Si la app no arranca (archivos guardados rotos, o un navegador demasiado antiguo), en vez de la
+      // pantalla en negro: primero se repara sola (borra la caché de la app y recarga, una vez cada 10 min);
+      // si sigue sin arrancar, sale un aviso con un botón para repararla y el error se anota en Ajustes → Errores.
+      // Escrito a la antigua (sin flechas ni let) para que funcione hasta en navegadores viejos.
+      ;(function () {
+        var errs = []
+        window.addEventListener(
+          'error',
+          function (e) {
+            var t = e && e.target
+            if (t && t !== window && (t.src || t.href)) errs.push('No carga ' + (t.src || t.href).split('/').pop())
+            else errs.push(((e && e.message) || 'Error') + (e && e.filename ? ' (' + e.filename.split('/').pop() + ':' + e.lineno + ')' : ''))
+          },
+          true
+        )
+        function ready() {
+          return !!window.__hybridReady
+        }
+        function repair() {
+          try {
+            localStorage.setItem('hybrid.bootRepair', String(Date.now()))
+          } catch (e) {}
+          var jobs = []
+          try {
+            if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations)
+              jobs.push(navigator.serviceWorker.getRegistrations().then(function (rs) { return Promise.all(rs.map(function (r) { return r.unregister() })) }))
+            if (window.caches) jobs.push(caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k) })) }))
+          } catch (e) {}
+          var go = function () { location.reload() }
+          if (window.Promise) Promise.all(jobs).then(go, go)
+          else go()
+        }
+        function report() {
+          try {
+            var raw = localStorage.getItem('sb-tmjxcxreubogfimzqqty-auth-token')
+            var tok = raw && JSON.parse(raw).access_token
+            if (!tok || !window.fetch) return
+            fetch('https://tmjxcxreubogfimzqqty.supabase.co/rest/v1/rpc/log_client_error', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', apikey: 'sb_publishable_kTBvbht19yHJ_eCvp2uMaA_xNJN4apI', Authorization: 'Bearer ' + tok },
+              body: JSON.stringify({
+                p_message: 'La app no arranca: ' + (errs[0] || 'sin error visible'),
+                p_stack: errs.slice(0, 5).join('\n') + '\n' + navigator.userAgent,
+                p_place: 'arranque',
+                p_app: null,
+                p_platform: /HybridApp|; wv\)/.test(navigator.userAgent) ? 'android' : 'web',
+              }),
+            })['catch'](function () {})
+          } catch (e) {}
+        }
+        function screen() {
+          if (ready() || document.getElementById('hybrid-boot')) return
+          report()
+          var d = document.createElement('div')
+          d.id = 'hybrid-boot'
+          d.style.cssText = 'position:fixed;top:0;left:0;right:0;bottom:0;z-index:9999;background:#000;color:#f2f2f4;font:16px/1.45 system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center'
+          d.innerHTML =
+            '<div style="max-width:320px"><h1 style="margin:0 0 10px;font-size:22px">Hybrid no ha podido arrancar</h1>' +
+            '<p style="margin:0 0 18px;color:#a1a1a8">Si sigue igual, actualiza «Android System WebView» y Chrome en Google Play.</p>' +
+            '<button id="hybrid-boot-fix" style="width:100%;height:48px;border:0;border-radius:14px;background:#1c8cff;color:#fff;font:600 16px system-ui,sans-serif">Reparar y volver a abrir</button>' +
+            '<p style="margin:16px 0 0;font-size:11px;color:#55555c;word-break:break-word"></p></div>'
+          d.querySelector('p:last-child').textContent = (errs[0] || 'Sin error') + ' · ' + ((navigator.userAgent.match(/Chrome\/[\d.]+/) || [''])[0])
+          document.body.appendChild(d)
+          document.getElementById('hybrid-boot-fix').addEventListener('click', repair)
+        }
+        function check() {
+          if (ready()) return
+          var last = 0
+          try {
+            last = Number(localStorage.getItem('hybrid.bootRepair')) || 0
+          } catch (e) {}
+          // Reparar sola solo una vez cada 10 min (para no entrar en un bucle de recargas)
+          if (Date.now() - last > 10 * 60 * 1000) return repair()
+          screen()
+        }
+        window.addEventListener('load', function () {
+          setTimeout(function () { if (errs.length) check() }, 4000)
+        })
+        // Sin errores pero sin arrancar (conexión muy lenta o algo raro): se mira a los 20 s
+        setTimeout(check, 20000)
+      })()
+    </script>
+    <script type="module" crossorigin src="/Hybrid/assets/index-DBIUPE6m.js"></script>
     <link rel="modulepreload" crossorigin href="/Hybrid/assets/jsx-runtime-Wy9s6hX0.js">
     <link rel="modulepreload" crossorigin href="/Hybrid/assets/dist-CPAKd-Fu.js">
     <link rel="modulepreload" crossorigin href="/Hybrid/assets/Icon-Bwv6jbM8.js">
