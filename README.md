@@ -1,10 +1,3 @@
-<p align="center"><img src="readme-logo.png" alt="Logo de Hybrid" width="140"></p>
+<p align="center"><img align="top" src="assets/portada.svg" width="100%" alt="Hybrid: fuerza, carreras y amigos en una sola app"><br><a href="https://guilleeca.github.io/Hybrid/"><img align="top" src="assets/boton-web.webp" width="50%" alt="Abrir la app"></a><a href="https://github.com/guilleeca/Hybrid/releases/download/android/hybrid.apk"><img align="top" src="assets/boton-android.webp" width="50%" alt="Descargar para Android"></a><br><img align="top" src="assets/gimnasio.webp" width="50%" alt="Entrena: marcas la serie, empieza el descanso y la app avisa si has batido un récord"><img align="top" src="assets/carrera.webp" width="50%" alt="Corre: mapa, ritmo, altitud y parciales de cada kilómetro"><br><img align="top" src="assets/progreso.webp" width="50%" alt="Progresa: resumen del mes y qué músculos trabajas"><img align="top" src="assets/amigos.webp" width="50%" alt="Comparte: los entrenos de tus amigos y sus sesiones en directo"><br><img align="top" src="assets/funciones.webp" width="100%" alt="Todo lo que hace: rutinas y series, descanso automático, superseries y circuitos, récords y 1RM, carreras con GPS, rutas GPX y TCX, estadísticas, medidas corporales, entrenos en directo, chat y notas de voz, modo entrenador y uso sin conexión"><br><img align="top" src="assets/gestion.webp" width="100%" alt="Y todo lo que hay detrás: usuarios y entrenadores, base de datos de 31 tablas con permisos por fila, copias de seguridad cifradas cada semana, registro de errores, sugerencias y denuncias, y notificaciones push. Hecha con React, TypeScript, Supabase, PostgreSQL, Capacitor y GitHub Actions"></p>
 
-# Hybrid
-
-App de entrenamiento para gimnasio y rutas.
-
-- Web: https://guilleeca.github.io/Hybrid/
-- Android: descarga `hybrid.apk` en [Releases](https://github.com/guilleeca/Hybrid/releases/tag/android).
-
-Este repositorio solo contiene la versión publicada de la app.
+<p align="center"><sub>© 2026 Guillermo Caminero Araus. Todos los derechos reservados. Pantallas con datos inventados. Mapas de OpenStreetMap.</sub></p>
