@@ -72,6 +72,16 @@
         display: grid; place-items: center; font-size: 13px; font-weight: 700; color: var(--accent);
       }
       li small { display: block; color: var(--text-2); font-size: 14px; margin-top: 2px; }
+      li b { font-weight: 600; }
+      .keys { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+      .key {
+        display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 12px;
+        background: var(--surface-2); font-size: 15px; font-weight: 500;
+      }
+      .key svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+      .keys img { width: 44px; height: 44px; border-radius: 11px; box-shadow: 0 0 0 1px #3a3a40; }
+      .keys + small { margin-top: 8px; }
+      .link { color: var(--text-2); font-size: 14px; text-align: center; padding: 6px; }
       .btn {
         display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; border-radius: 12px;
         background: var(--accent); color: #fff; font-weight: 700; font-size: 16px; text-decoration: none;
@@ -114,14 +124,34 @@
         <a class="btn" href="https://github.com/guilleeca/Hybrid/releases/latest/download/hybrid.apk">Descargar para Android</a>
       </section>
 
+      <!-- Los mismos pasos están en src/components/IphoneGuide.tsx: si cambian aquí, se cambian allí -->
       <section class="card" data-panel="iphone" hidden>
         <ol>
-          <li><span>Abre esta página en <b>Safari</b>.<small>Desde WhatsApp: Pulsa los tres puntos o el icono de compartir → Abrir en Safari.</small></span></li>
-          <li><span>Pulsa <b>Abrir Hybrid</b> (el botón de abajo).</span></li>
-          <li><span>Ya en Hybrid, pulsa <b>Compartir</b> → <b>Añadir a pantalla de inicio</b>.</span></li>
-          <li><span>Ábrela desde el icono y pulsa <b>Continuar con Google</b> con tu cuenta de Google.</span></li>
+          <li><div>
+            <b>Abre esta página en Safari</b>
+            <small>¿Vienes de WhatsApp o Instagram? Busca ahí «Abrir en Safari» o «Abrir en el navegador».</small>
+          </div></li>
+          <li><div>
+            <b>Abre el menú de Safari</b>
+            <div class="keys"><span class="key"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="3.6" d="M5 12h.01M12 12h.01M19 12h.01"/></svg></span><span class="key"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M8 7l4-4 4 4M7 10.5H5.5v10h13v-10H17"/></svg>Compartir</span></div>
+            <small>Si ya ves el botón de Compartir, tócalo directamente.</small>
+          </div></li>
+          <li><div>
+            <b>Baja en la lista y elige</b>
+            <div class="keys"><span class="key"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM12 8.5v7M8.5 12h7"/></svg>Añadir a pantalla de inicio</span></div>
+          </div></li>
+          <li><div>
+            <b>Abre Hybrid desde el icono nuevo</b>
+            <div class="keys"><img src="../pwa-192.png" alt="Icono de Hybrid" /></div>
+            <small>Entra con tu cuenta de Google.</small>
+          </div></li>
+          <li><div>
+            <b>Activa las notificaciones</b>
+            <div class="keys"><span class="key">Activar</span><span class="key">Permitir</span></div>
+            <small>El aviso sale arriba en Inicio. Necesitas iOS 16.4 o posterior.</small>
+          </div></li>
         </ol>
-        <a class="btn" href="../">Abrir Hybrid</a>
+        <a class="link" href="../">Abrir en el navegador, sin notificaciones</a>
       </section>
 
       <section class="card" data-panel="pc" hidden>
